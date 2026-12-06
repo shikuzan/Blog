@@ -16,7 +16,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0f1a,#e8ecf8);--mute:light-dark(#4a5370,#a7b0cc);--cob:light-dark(#1240e0,#7d97ff);--strip:light-dark(#1240e0,#0f2a8f);--zone:light-dark(#eef2ff,#121a35);--line:light-dark(#d3dbf3,#28335e);--mag:light-dark(#e0115f,#ff5c97);--magz:light-dark(#fde7f0,#3a1026);--card:light-dark(#ffffff,#0f1428);--t3:light-dark(#5d6b8a,#93a1c2)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:16px;scroll-behavior:smooth}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
 h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:14px}h3{font-size:21px;margin:28px 0 8px}
@@ -32,6 +32,23 @@ button.on{background:var(--cob);border-color:var(--cob);color:#fff}
 </style>
 </head>
 <body>
+
+<style>
+.top{background:var(--strip);color:#fff;position:sticky;top:0;z-index:5}
+.top{padding:12px max(5vw,16px)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px}
+.brand{font:700 17px "Space Grotesk",sans-serif;margin-right:auto;color:#fff;text-decoration:none}
+.nav{display:flex;gap:4px 16px;flex-wrap:wrap}
+.nav a{flex:none;color:#dfe6ff;text-decoration:none;font-size:14.5px;white-space:nowrap}
+.nav a:hover{color:#fff;text-decoration:underline}
+@media(max-width:600px){.nav{overflow-x:auto;flex-wrap:nowrap;width:100%;padding-bottom:4px}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#awal">Teori Bahasa dan Otomata</a>
+  <nav class="nav" aria-label="Isi artikel">
+    <a href="#apa">Apa itu CSG</a><a href="#beda">Perbedaan</a><a href="#aturan">Aturan produksi</a><a href="#lba">LBA</a><a href="#rangkuman">Rangkuman</a>
+  </nav>
+</div></header>
 
 <style>
 .hero{background:var(--zone);border-bottom:1px solid var(--line)}
