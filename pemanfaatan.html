@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pemanfaatan Bahasa Formal dan Automata</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html">Teori Bahasa dan Otomata</a>
+  <nav class="nav" aria-label="Halaman"><a href="index.html">Beranda</a><a href="csg.html">Context Sensitive Grammar</a><a href="cfl.html">Context Free Language</a><a href="pemanfaatan.html" aria-current="page">Pemanfaatan</a></nav>
+</div></header>
+
+<style>
+.src{font:600 clamp(16px,2.2vw,22px) "JetBrains Mono",monospace;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;display:inline-block;margin:0 0 14px;overflow-wrap:anywhere}
+.pipe{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr) 28px minmax(0,1fr);align-items:stretch}
+.pipe .arr{display:grid;place-items:center;color:var(--mute);font-size:22px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.st h4{font-size:18px;margin:0}
+.st .tag{align-self:flex-start;margin:0}
+.st p{font-size:14.5px;color:var(--mute);margin:0}
+.tok{display:flex;flex-wrap:wrap;gap:5px}
+.tok span{font:600 13.5px "JetBrains Mono",monospace;border:1.5px solid var(--line);border-radius:8px;padding:4px 7px;white-space:nowrap}
+.tok span i{font-style:normal;color:var(--mute);font-weight:500;margin-right:4px}
+.chk{list-style:none;padding:0;margin:0;font-size:14.5px;display:grid;gap:6px}
+.chk li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px}
+.chk .ok{color:var(--cob);font-weight:700}.chk .no{color:var(--mag);font-weight:700}
+@media(max-width:860px){.pipe{grid-template-columns:1fr}.pipe .arr{transform:rotate(90deg);height:30px}}
+</style>
+<section class="hero band" id="awal"><div class="wrap">
+  <h1>Pemanfaatan teori bahasa formal dan automata</h1>
+  <p class="lede">Teori bahasa formal dan automata bukan hanya materi ujian. Setiap kali kita menjalankan program, mengisi formulir, mencari kata di dokumen, atau membuka halaman web, ada mesin kecil yang bekerja di baliknya. Halaman ini memetakan di mana saja pengetahuan itu dipakai, dan bagian teori mana yang menjadi dasarnya.</p>
+  <p class="meta">Penulis: Asyraf Zahid Al-Qarni Nasrianto (D121251116) · 11 Desember 2026 · baca sekitar 12 menit</p>
+  <figure class="fig" style="margin-top:22px">
+    <div class="src">total = harga * 2 + ongkir;</div>
+    <div class="pipe">
+      <div class="st"><span class="tag t3">Tipe 3 · regex + DFA</span><h4>1. Analisis leksikal</h4>
+        <div class="tok"><span><i>id</i>total</span><span>=</span><span><i>id</i>harga</span><span>*</span><span><i>num</i>2</span><span>+</span><span><i>id</i>ongkir</span><span>;</span></div>
+        <p>Karakter dipotong menjadi token oleh automata hingga.</p></div>
+      <div class="arr" aria-hidden="true">→</div>
+      <div class="st"><span class="tag t2">Tipe 2 · CFG + PDA</span><h4>2. Analisis sintaks</h4>
+        <svg viewBox="0 0 320 214" role="img" aria-label="Pohon sintaks total = harga × 2 + ongkir"><line class="sv-edge" x1="150" y1="35" x2="50" y2="63"/><line class="sv-edge" x1="150" y1="35" x2="220" y2="63"/><line class="sv-edge" x1="220" y1="93" x2="160" y2="121"/><line class="sv-edge" x1="220" y1="93" x2="274" y2="121"/><line class="sv-edge" x1="160" y1="151" x2="110" y2="179"/><line class="sv-edge" x1="160" y1="151" x2="205" y2="179"/><rect class="sv-var" x="133.0" y="5" width="34" height="30" rx="8"/><text class="sv-tv" x="150" y="25.5" text-anchor="middle" font-size="16">=</text><rect class="sv-ter" x="18.0" y="63" width="64" height="30" rx="8"/><text class="sv-tt" x="50" y="83.5" text-anchor="middle" font-size="16">total</text><rect class="sv-var" x="203.0" y="63" width="34" height="30" rx="8"/><text class="sv-tv" x="220" y="83.5" text-anchor="middle" font-size="16">+</text><rect class="sv-var" x="143.0" y="121" width="34" height="30" rx="8"/><text class="sv-tv" x="160" y="141.5" text-anchor="middle" font-size="16">×</text><rect class="sv-ter" x="237.0" y="121" width="74" height="30" rx="8"/><text class="sv-tt" x="274" y="141.5" text-anchor="middle" font-size="16">ongkir</text><rect class="sv-ter" x="78.0" y="179" width="64" height="30" rx="8"/><text class="sv-tt" x="110" y="199.5" text-anchor="middle" font-size="16">harga</text><rect class="sv-ter" x="188.0" y="179" width="34" height="30" rx="8"/><text class="sv-tt" x="205" y="199.5" text-anchor="middle" font-size="16">2</text></svg>
+        <p>Token disusun menjadi pohon sesuai tata bahasa. Perkalian berada lebih dalam, jadi dihitung lebih dulu.</p></div>
+      <div class="arr" aria-hidden="true">→</div>
+      <div class="st"><span class="tag t1">Peka konteks · tabel simbol</span><h4>3. Analisis semantik</h4>
+        <ul class="chk"><li><span class="ok">✓</span><span><b>harga</b> sudah dideklarasikan sebelumnya</span></li><li><span class="ok">✓</span><span>angka × angka menghasilkan angka</span></li><li><span class="no">✕</span><span><b>ongkir</b> belum dideklarasikan</span></li></ul>
+        <p>Pengecekan yang bergantung pada bagian lain program, di luar jangkauan CFG.</p></div>
+    </div>
+    <figcaption>Satu baris kode melewati tiga tingkat Hierarki Chomsky sebelum dijalankan. Inilah contoh pemanfaatan yang paling lengkap, dan dibahas lebih rinci di bawah.</figcaption>
+  </figure>
+  <nav class="toc" aria-label="Isi halaman"><a href="#peta">Peta pemanfaatan</a><a href="#compiler">Compiler</a><a href="#regex">Regex dan validasi</a><a href="#teks">Pencarian teks</a><a href="#mesin">State machine</a><a href="#data">Data dan web</a><a href="#nlp">Bahasa alami</a><a href="#bio">Bioinformatika</a><a href="#batas">Batas komputasi</a><a href="#kita">Manfaat untuk mahasiswa</a></nav>
+</div></section>
+
+<section class="band" id="peta"><div class="wrap">
+  <h2>Peta pemanfaatan menurut Hierarki Chomsky</h2>
+  <p>Setiap tingkat hierarki punya “wilayah kerja” sendiri. Semakin tinggi tingkatnya, semakin kuat mesinnya, tetapi juga semakin mahal atau sulit dianalisis. Prinsip praktisnya: pakai model <b>paling sederhana</b> yang cukup untuk masalahnya.</p>
+  <div class="grid2" style="grid-template-columns:repeat(4,minmax(0,1fr))" id="petaGrid">
+    <div class="card"><span class="tag t3">Tipe 3 · Reguler</span><h4>Finite automata, regex</h4><ul class="list" style="font-size:15px"><li>Analisis leksikal compiler</li><li>Validasi input formulir</li><li>Cari dan ganti teks, grep</li><li>Lampu lalu lintas, mesin penjual</li><li>Protokol jaringan, logika game</li></ul></div>
+    <div class="card"><span class="tag t2">Tipe 2 · Bebas konteks</span><h4>CFG, pushdown automata</h4><ul class="list" style="font-size:15px"><li>Parser bahasa pemrograman</li><li>JSON, XML, SQL, Markdown</li><li>Kalkulator ekspresi</li><li>Struktur kalimat (NLP)</li><li>Struktur sekunder RNA</li></ul></div>
+    <div class="card"><span class="tag t1">Tipe 1 · Peka konteks</span><h4>CSG, linear bounded automata</h4><ul class="list" style="font-size:15px"><li>Pengecekan deklarasi dan tipe di compiler</li><li>Fenomena bahasa alami yang tidak bebas konteks</li><li>Masalah yang butuh memori sebesar input</li></ul></div>
+    <div class="card"><span class="tag t0">Tipe 0 · Mesin Turing</span><h4>Batas komputasi</h4><ul class="list" style="font-size:15px"><li>Model semua program komputer</li><li>Bukti bahwa ada masalah yang tidak bisa diselesaikan program</li><li>Dasar batas alat analisis kode</li></ul></div>
+  </div>
+  <style>@media(max-width:980px){#petaGrid{grid-template-columns:1fr 1fr!important}}@media(max-width:560px){#petaGrid{grid-template-columns:1fr!important}}</style>
+</div></section>
+
+<section class="band alt" id="compiler"><div class="wrap">
+  <h2>1. Compiler dan interpreter</h2>
+  <div class="two">
+    <div>
+      <p>Compiler adalah pemanfaatan teori bahasa formal yang paling lengkap. Gambar di atas menunjukkan tiga tahap awalnya:</p>
+      <ol class="steps">
+        <li><div><b>Analisis leksikal (lexer).</b> Pola token seperti identifier, angka, dan operator ditulis sebagai ekspresi reguler, lalu diubah otomatis menjadi DFA yang membaca karakter satu per satu. Alat seperti <b>Lex/Flex</b> melakukan ini.</div></li>
+        <li><div><b>Analisis sintaks (parser).</b> Sintaks bahasa ditulis sebagai CFG dalam notasi BNF. Parser, yang pada dasarnya adalah pushdown automata, memeriksa susunan token dan membangun pohon sintaks. Alat seperti <b>Yacc/Bison</b> dan <b>ANTLR</b> membuat parser langsung dari tata bahasa.</div></li>
+        <li><div><b>Analisis semantik.</b> Aturan seperti “variabel harus dideklarasikan sebelum dipakai” atau “tipe kedua sisi harus cocok” bergantung pada bagian lain program. Aturan ini tidak bisa diungkapkan dengan CFG, sehingga compiler memakai <b>tabel simbol</b> untuk menanganinya.</div></li>
+      </ol>
+    </div>
+    <div>
+      <div class="note" style="margin-top:0"><p><b>Yang kita rasakan sehari-hari.</b> Pesan error seperti <span class="m">expected ';' before '}'</span> berasal dari parser yang menemukan token yang tidak cocok dengan tata bahasa. Pewarnaan sintaks dan saran kode di editor juga bekerja dengan lexer dan parser yang sama.</p></div>
+      <div class="note"><p><b>Kenapa dipisah per tingkat?</b> Lexer berbasis DFA bisa memproses jutaan karakter per detik. Parser untuk tata bahasa deterministik berjalan dalam waktu linear. Dengan memakai mesin yang paling sederhana di setiap tahap, compiler tetap cepat meskipun programnya besar.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="regex"><div class="wrap">
+  <h2>2. Ekspresi reguler dan validasi input</h2>
+  <div class="two">
+    <div>
+      <p>Ekspresi reguler (regex) adalah cara menulis bahasa reguler dengan ringkas. Di balik layar, regex diubah menjadi NFA lalu DFA, kemudian dipakai untuk mengecek apakah sebuah string cocok. Contoh pemakaiannya pada formulir:</p>
+      <div class="scroll"><table class="tbl stack">
+        <thead><tr><th>Data</th><th>Pola regex (disederhanakan)</th><th>Cocok</th></tr></thead>
+        <tbody>
+          <tr><th>Kode pos</th><td class="m">^[0-9]{5}$</td><td class="m">90245</td></tr>
+          <tr><th>Nomor HP</th><td class="m">^08[0-9]{8,11}$</td><td class="m">081234567890</td></tr>
+          <tr><th>Email</th><td class="m" style="white-space:normal;overflow-wrap:anywhere">^[\w.-]+@[\w-]+(\.[\w-]+)+$</td><td class="m">nama@kampus.ac.id</td></tr>
+          <tr><th>Tanggal</th><td class="m">^\d{2}/\d{2}/\d{4}$</td><td class="m">11/12/2026</td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-top:12px">Regex juga dipakai untuk mencari dan mengganti teks di editor, menyaring log server, dan perintah <span class="m">grep</span> di terminal.</p>
+    </div>
+    <div>
+      <figure class="fig" style="margin-top:0"><div class="svgw" style="--mw:440px"><svg viewBox="0 0 560 210" role="img" aria-label="DFA bilangan bulat bertanda"><defs><marker id="ahdfa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--mute)"/></marker></defs><line class="sv-edge" x1="14" y1="140" x2="62" y2="140" marker-end="url(#ahdfa)"/><line class="sv-edge" x1="118" y1="122" x2="234" y2="66" marker-end="url(#ahdfa)"/><line class="sv-edge" x1="296" y1="66" x2="412" y2="122" marker-end="url(#ahdfa)"/><line class="sv-edge" x1="128" y1="140" x2="402" y2="140" marker-end="url(#ahdfa)"/><path class="sv-edge" d="M462,120 C540,80 540,200 462,160" marker-end="url(#ahdfa)"/><circle cx="96" cy="140" r="32" style="fill:var(--card);stroke:var(--cob);stroke-width:2.2;"/><text class="sv-tv" x="96" y="146" text-anchor="middle" font-size="18">q₀</text><circle cx="265" cy="56" r="32" style="fill:var(--card);stroke:var(--cob);stroke-width:2.2;"/><text class="sv-tv" x="265" y="62" text-anchor="middle" font-size="18">q₁</text><circle cx="434" cy="140" r="32" style="fill:var(--card);stroke:var(--cob);stroke-width:2.2;"/><circle cx="434" cy="140" r="26" style="fill:none;stroke:var(--cob);stroke-width:2"/><text class="sv-tv" x="434" y="146" text-anchor="middle" font-size="18">q₂</text><text class="sv-lab" x="160" y="82" text-anchor="middle" font-size="20" style="paint-order:stroke;stroke:var(--card);stroke-width:5px">−</text><text class="sv-lab" x="372" y="82" text-anchor="middle" font-size="20" style="paint-order:stroke;stroke:var(--card);stroke-width:5px">0–9</text><text class="sv-lab" x="265" y="132" text-anchor="middle" font-size="20" style="paint-order:stroke;stroke:var(--card);stroke-width:5px">0–9</text><text class="sv-lab" x="528" y="145" text-anchor="start" font-size="20" style="paint-order:stroke;stroke:var(--card);stroke-width:5px">0–9</text></svg></div><figcaption>DFA untuk regex <span class="m">-?[0-9]+</span> (bilangan bulat, boleh bertanda minus). String diterima jika pembacaan berakhir di state bergaris ganda.</figcaption></figure>
+      <div class="note"><p><b>Pelajaran dari teori.</b> Regex tidak bisa memeriksa struktur bersarang seperti HTML atau kurung seimbang, karena bahasa itu tidak reguler. Untuk itu kita butuh parser. Selain itu, beberapa mesin regex yang memakai <i>backtracking</i> bisa melambat drastis pada pola seperti <span class="m">(a+)+$</span>. Mesin berbasis automata (misalnya RE2 dari Google) menjamin waktu linear.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band alt" id="teks"><div class="wrap">
+  <h2>3. Pencarian teks dan keamanan</h2>
+  <div class="grid3">
+    <div class="card"><h4>Cari kata di dokumen</h4><p>Fitur Ctrl+F dan algoritma pencarian seperti Knuth–Morris–Pratt pada dasarnya membangun automata kecil dari kata yang dicari, sehingga teks cukup dibaca sekali dari awal sampai akhir.</p></div>
+    <div class="card"><h4>Antivirus dan deteksi serangan</h4><p>Algoritma Aho–Corasick menggabungkan ribuan pola menjadi satu automata, sehingga semua pola bisa dicari sekaligus dalam satu kali baca. Teknik ini dipakai pada pemindai tanda tangan virus dan sistem deteksi intrusi jaringan seperti Snort.</p></div>
+    <div class="card"><h4>Pencarian yang toleran salah ketik</h4><p>Mesin pencari bisa memakai <i>Levenshtein automata</i>: automata yang menerima semua kata dengan jarak edit kecil dari kata yang diketik. Dengan begitu “otomta” tetap menemukan “otomata”.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="mesin"><div class="wrap">
+  <h2>4. State machine dalam sistem sehari-hari</h2>
+  <div class="two">
+    <div>
+      <p>Banyak sistem bekerja dengan cara “berada di satu keadaan, lalu berpindah ketika terjadi sesuatu”. Itu persis finite automata, dan di dunia rekayasa disebut <b>state machine</b>.</p>
+      <ul class="list">
+        <li><b>Lampu lalu lintas, lift, mesin penjual minuman:</b> setiap tombol atau timer memicu perpindahan state.</li>
+        <li><b>Protokol jaringan:</b> koneksi TCP didefinisikan sebagai state machine, dengan state seperti LISTEN, SYN-SENT, ESTABLISHED, dan CLOSED.</li>
+        <li><b>Rangkaian digital:</b> mesin Moore dan Mealy adalah dasar desain pengendali di dalam prosesor dan perangkat elektronik.</li>
+        <li><b>Game:</b> karakter musuh berpindah antara state patroli, mengejar, dan menyerang.</li>
+        <li><b>Aplikasi:</b> tampilan berpindah antara memuat, berhasil, dan gagal; formulir bertahap berpindah antar-langkah.</li>
+      </ul>
+      <p>Merancang logika aplikasi sebagai state machine membuat semua kemungkinan keadaan terlihat jelas, sehingga kasus yang terlupa lebih mudah ditemukan.</p>
+    </div>
+    <figure class="fig" style="margin-top:0"><div class="svgw" style="--mw:420px"><svg viewBox="0 0 560 320" role="img" aria-label="Finite automata lampu lalu lintas"><defs><marker id="ahfsm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--mute)"/></marker></defs><line class="sv-edge" x1="168" y1="90" x2="390" y2="90" marker-end="url(#ahfsm)"/><line class="sv-edge" x1="408" y1="128" x2="316" y2="214" marker-end="url(#ahfsm)"/><line class="sv-edge" x1="244" y1="214" x2="152" y2="128" marker-end="url(#ahfsm)"/><line class="sv-edge" x1="14" y1="40" x2="84" y2="62" marker-end="url(#ahfsm)"/><circle cx="120" cy="90" r="48" style="fill:#d1242f;fill-opacity:.16;stroke:#d1242f;stroke-width:3"/><text x="120" y="96" text-anchor="middle" font-size="19" style="fill:var(--ink);font-weight:700;font-family:Inter,sans-serif">Merah</text><circle cx="440" cy="90" r="48" style="fill:#1a7f37;fill-opacity:.16;stroke:#1a7f37;stroke-width:3"/><text x="440" y="96" text-anchor="middle" font-size="19" style="fill:var(--ink);font-weight:700;font-family:Inter,sans-serif">Hijau</text><circle cx="280" cy="250" r="48" style="fill:#b58500;fill-opacity:.16;stroke:#b58500;stroke-width:3"/><text x="280" y="256" text-anchor="middle" font-size="19" style="fill:var(--ink);font-weight:700;font-family:Inter,sans-serif">Kuning</text><text class="sv-lab" x="280" y="78" text-anchor="middle" font-size="19" style="paint-order:stroke;stroke:var(--card);stroke-width:5px">waktu habis</text><text class="sv-lab" x="400" y="196" text-anchor="start" font-size="19" style="paint-order:stroke;stroke:var(--card);stroke-width:5px">waktu habis</text><text class="sv-lab" x="160" y="196" text-anchor="end" font-size="19" style="paint-order:stroke;stroke:var(--card);stroke-width:5px">waktu habis</text><text class="sv-lab" x="14" y="28" text-anchor="start" font-size="13" style="paint-order:stroke;stroke:var(--card);stroke-width:5px">mulai</text></svg></div><figcaption>Lampu lalu lintas sebagai finite automata: tiga state, dan inputnya adalah sinyal “waktu habis”.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band alt" id="data"><div class="wrap">
+  <h2>5. Format data, web, dan basis data</h2>
+  <div class="grid3">
+    <div class="card"><h4>JSON dan XML</h4><p>Keduanya bahasa bebas konteks karena objek dan elemennya bisa bersarang. Setiap aplikasi yang membaca data API memakai parser yang dibangun dari tata bahasanya.</p></div>
+    <div class="card"><h4>Browser</h4><p>Browser memecah HTML menjadi token dengan state machine, lalu menyusunnya menjadi pohon dokumen (DOM). CSS dan JavaScript juga diurai dengan lexer dan parser.</p></div>
+    <div class="card"><h4>Basis data</h4><p>Perintah SQL seperti <span class="m">SELECT … FROM … WHERE …</span> diurai menjadi pohon sintaks terlebih dahulu sebelum database merencanakan cara menjalankannya.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="nlp"><div class="wrap">
+  <h2>6. Pemrosesan bahasa alami</h2>
+  <div class="two">
+    <div>
+      <ul class="list">
+        <li><b>Tokenisasi:</b> memotong kalimat menjadi kata dan tanda baca, sering dengan regex.</li>
+        <li><b>Analisis morfologi:</b> <i>finite-state transducer</i>, yaitu automata yang membaca input sekaligus menulis output, dipakai untuk memecah kata berimbuhan. Contohnya “mempermainkan” menjadi mem- + per- + main + -kan. Ini sangat berguna untuk bahasa Indonesia yang kaya imbuhan.</li>
+        <li><b>Analisis sintaks:</b> struktur kalimat dimodelkan dengan CFG, atau versi berpeluangnya (PCFG), untuk menentukan subjek, predikat, dan objek.</li>
+        <li><b>Pengenalan suara:</b> banyak sistem klasik menggabungkan model kata dan model bahasa sebagai transducer berbobot.</li>
+      </ul>
+    </div>
+    <div class="note" style="margin-top:0"><p><b>Apakah bahasa manusia bebas konteks?</b> Tidak sepenuhnya. Shieber (1985) menunjukkan bahwa bahasa Jerman Swiss punya pola <i>cross-serial dependency</i> yang mirip bahasa ww, sehingga tidak bisa ditangani CFG. Karena itu para ahli linguistik komputasi memakai tata bahasa yang sedikit lebih kuat dari CFG, yang disebut <i>mildly context-sensitive</i>. Ini menghubungkan materi <a href="cfl.html">CFL</a> dan <a href="csg.html">CSG</a>.</p></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="bio"><div class="wrap">
+  <h2>7. Bioinformatika</h2>
+  <div class="two">
+    <div>
+      <p>DNA dan RNA adalah string atas alfabet {A, C, G, T/U}, sehingga teori bahasa formal bisa langsung dipakai.</p>
+      <ul class="list">
+        <li><b>Mencari motif DNA:</b> pola pendek yang menandai fungsi tertentu ditulis sebagai regex, misalnya <span class="m">TATA[AT]A[AT]</span> untuk varian motif TATA box.</li>
+        <li><b>Struktur sekunder RNA:</b> basa-basa RNA saling berpasangan dan membentuk lipatan bersarang, persis seperti kurung seimbang. Karena itu struktur RNA dimodelkan dengan <i>stochastic CFG</i>.</li>
+      </ul>
+    </div>
+    <div class="card"><h4>Notasi titik-kurung</h4><pre class="code">RNA : GGGAAAUCC
+pasang: (((...)))</pre><p style="margin-top:10px">Ahli biologi menulis pasangan basa RNA dengan kurung. Kurung buka berpasangan dengan kurung tutup, titik berarti basa tanpa pasangan. Bahasanya bebas konteks.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="batas"><div class="wrap">
+  <h2>8. Verifikasi dan batas komputasi</h2>
+  <div class="two">
+    <div>
+      <p><b>Verifikasi sistem.</b> Sebelum chip atau protokol dipakai luas, perilakunya dimodelkan sebagai automata, lalu diperiksa secara otomatis apakah ada keadaan berbahaya yang bisa tercapai. Teknik ini disebut <i>model checking</i> dan banyak dipakai di industri perangkat keras.</p>
+      <p><b>Batas yang tidak bisa dilewati.</b> Turing (1936) membuktikan bahwa tidak ada program yang bisa memutuskan, untuk semua program lain, apakah program itu akan berhenti (<i>halting problem</i>). Akibatnya, tidak ada alat yang bisa menemukan semua bug secara sempurna. Linter dan alat analisis kode selalu bekerja dengan pendekatan.</p>
+    </div>
+    <div class="note" style="margin-top:0"><p><b>Kenapa ini berguna?</b> Mengetahui sebuah masalah tidak bisa diputuskan mencegah kita membuang waktu mencari algoritma yang mustahil. Kita bisa langsung beralih ke solusi yang realistis, misalnya batas waktu, pendekatan, atau membatasi bentuk inputnya.</p></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="kita"><div class="wrap">
+  <h2>9. Manfaat langsung untuk mahasiswa</h2>
+  <div class="grid3">
+    <div class="card"><h4>Menulis regex dengan yakin</h4><p>Kita tahu kapan regex cukup, dan kapan harus beralih ke parser.</p></div>
+    <div class="card"><h4>Merancang validasi input</h4><p>Aturan input bisa ditulis sebagai bahasa formal yang jelas, sehingga tidak ada celah yang terlewat.</p></div>
+    <div class="card"><h4>Memahami pesan error</h4><p>Error sintaks dan error semantik menjadi lebih mudah dibaca karena kita tahu tahap compiler mana yang menolak kode.</p></div>
+    <div class="card"><h4>Membuat parser sendiri</h4><p>Dari kalkulator sederhana sampai bahasa konfigurasi untuk aplikasi, cukup mulai dari tata bahasanya.</p></div>
+    <div class="card"><h4>Merancang logika aplikasi</h4><p>State machine membantu merancang alur layar, status pesanan, atau status laporan yang rapi.</p></div>
+    <div class="card"><h4>Berpikir presisi</h4><p>Terbiasa mendefinisikan masalah dengan himpunan, aturan, dan mesin membuat analisis kebutuhan lebih tajam.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="rangkuman"><div class="wrap">
+  <h2>Rangkuman</h2>
+  <div class="sum">
+    <div><h4>Tipe 3</h4>Regex dan finite automata ada di lexer, validasi input, pencarian teks, keamanan, protokol, dan state machine sehari-hari.</div>
+    <div><h4>Tipe 2</h4>CFG dan pushdown automata mengurai bahasa pemrograman, JSON, XML, SQL, kalimat bahasa alami, dan struktur RNA.</div>
+    <div><h4>Tipe 1</h4>Aturan peka konteks muncul di analisis semantik compiler dan pada fenomena bahasa alami yang tidak bebas konteks.</div>
+    <div><h4>Tipe 0</h4>Mesin Turing menjelaskan batas komputasi, termasuk mengapa tidak ada pendeteksi bug yang sempurna.</div>
+  </div>
+  <h3>Referensi</h3>
+  <ol class="ref">
+    <li>Aho, A. V., Lam, M. S., Sethi, R., &amp; Ullman, J. D. (2006). <i>Compilers: Principles, Techniques, and Tools</i> (2nd ed.). Pearson.</li>
+    <li>Hopcroft, J. E., Motwani, R., &amp; Ullman, J. D. (2006). <i>Introduction to Automata Theory, Languages, and Computation</i> (3rd ed.). Pearson.</li>
+    <li>Aho, A. V., &amp; Corasick, M. J. (1975). Efficient string matching: An aid to bibliographic search. <i>Communications of the ACM</i>, 18(6), 333–340.</li>
+    <li>Cox, R. (2007). <i>Regular expression matching can be simple and fast</i>. swtch.com/~rsc/regexp/regexp1.html</li>
+    <li>Eddy, W. (Ed.). (2022). <i>Transmission Control Protocol (TCP)</i> (RFC 9293). IETF.</li>
+    <li>Jurafsky, D., &amp; Martin, J. H. <i>Speech and Language Processing</i> (3rd ed. draft). web.stanford.edu/~jurafsky/slp3</li>
+    <li>Shieber, S. M. (1985). Evidence against the context-freeness of natural language. <i>Linguistics and Philosophy</i>, 8(3), 333–343.</li>
+    <li>Durbin, R., Eddy, S. R., Krogh, A., &amp; Mitchison, G. (1998). <i>Biological Sequence Analysis</i>. Cambridge University Press.</li>
+    <li>Turing, A. M. (1936). On computable numbers, with an application to the Entscheidungsproblem. <i>Proceedings of the London Mathematical Society</i>, s2-42(1), 230–265.</li>
+  </ol>
+  <div class="pager"><a href="cfl.html">← Sebelumnya<b>Context Free Language</b></a><a href="index.html" style="text-align:right">Kembali ke<b>Beranda</b></a></div>
+</div></section>
+<footer class="band" style="padding-block:24px"><div class="wrap">Teori Bahasa dan Otomata · Asyraf Zahid Al-Qarni Nasrianto · D121251116</div></footer>
+<script>{for(const t of document.querySelectorAll("table.stack")){const h=[...t.tHead.rows[0].cells].map(c=>c.textContent);for(const r of t.tBodies[0].rows)[...r.cells].forEach((c,i)=>{if(c.tagName==="TD")c.dataset.l=h[i]})}}</script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+/* VOICE everyday: catatan kuliah yang ramah untuk teman yang baru belajar
+   IDEA buku catatan dengan pita mesin: simbol-simbol sebagai petak, aturan sebagai kartu
+   PICTURE setiap halaman punya satu gambar besar di layar pertama (arc kurung, pipeline compiler, peta tugas)
+   COLOUR putih, tinta hitam, strip kobalt #1240e0, zona pucat #eef2ff, magenta #e0115f sebagai aksen
+   TYPE Space Grotesk 600 + Inter, JetBrains Mono untuk simbol
+   LAYOUT strip judul, judul melintang, gambar selebar halaman; di HP bertumpuk */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0f1a,#e8ecf8);--mute:light-dark(#4a5370,#a7b0cc);--cob:light-dark(#1240e0,#7d97ff);--strip:light-dark(#1240e0,#0f2a8f);--zone:light-dark(#eef2ff,#121a35);--line:light-dark(#d3dbf3,#28335e);--mag:light-dark(#e0115f,#ff5c97);--magz:light-dark(#fde7f0,#3a1026);--card:light-dark(#ffffff,#0f1428);--t3:light-dark(#5d6b8a,#93a1c2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:14px}h3{font-size:21px;margin:28px 0 8px}h4{font-size:17px;margin:0 0 6px}
+p{margin:0 0 14px;max-width:70ch}
+a{color:var(--cob)}
+.m{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.94em}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--zone);border-block:1px solid var(--line)}
+.scroll{overflow-x:auto}
+a:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* bilah atas */
+.top{background:var(--strip);color:#fff;position:sticky;top:0;z-index:5;padding:12px max(5vw,16px)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px}
+.brand{font:700 17px "Space Grotesk",sans-serif;margin-right:auto;color:#fff;text-decoration:none}
+.nav{display:flex;gap:4px 18px;flex-wrap:wrap}
+.nav a{flex:none;color:#dfe6ff;text-decoration:none;font-size:14.5px;white-space:nowrap;padding:2px 0;border-bottom:2px solid transparent}
+.nav a:hover{color:#fff}
+.nav a[aria-current=page]{color:#fff;border-bottom-color:#fff;font-weight:600}
+@media(max-width:600px){.nav{overflow-x:auto;flex-wrap:nowrap;width:100%;padding-bottom:4px}}
+
+/* kepala halaman */
+.hero{background:var(--zone);border-bottom:1px solid var(--line)}
+.hero h1{font-size:clamp(32px,4.6vw,52px);max-width:22ch}
+.lede{font-size:18px;margin-top:14px;max-width:66ch}
+.meta{color:var(--mute);font-size:14.5px;margin:12px 0 0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.toc a{flex:none;text-decoration:none;font-size:14.5px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;color:var(--ink)}
+.toc a:hover{border-color:var(--cob);color:var(--cob)}
+
+/* gambar */
+.fig{margin:26px 0 0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(14px,2.4vw,28px)}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption,.cap{color:var(--mute);font-size:14.5px;margin-top:10px;max-width:80ch}
+svg text{font-family:"JetBrains Mono",ui-monospace,monospace}
+.sv-var{fill:var(--zone);stroke:var(--cob);stroke-width:1.6}
+.sv-ter{fill:var(--card);stroke:var(--line);stroke-width:1.6}
+.sv-edge{stroke:var(--mute);stroke-width:1.5;fill:none}
+.sv-tv{fill:var(--cob);font-weight:700}
+.sv-tt{fill:var(--ink);font-weight:700}
+.sv-lab{fill:var(--ink);font-size:14px}
+.sv-mut{fill:var(--mute)}
+
+/* tata letak dan kartu */
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card.hl{border-color:var(--cob);box-shadow:0 0 0 1px var(--cob) inset}
+.card.mg{border-color:var(--mag)}
+.card p:last-child{margin-bottom:0}
+.note{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:16px 0;font-size:15.5px;background:var(--card)}
+.note p:last-child{margin-bottom:0}
+.tag{display:inline-block;font:600 12.5px Inter,sans-serif;border-radius:999px;padding:2px 10px;margin-bottom:8px;color:#fff;white-space:nowrap}
+.t3{background:#5d6b8a}.t2{background:#1240e0}.t1{background:#c50f53}.t0{background:#0b0f1a;border:1px solid #556}
+pre.code{margin:8px 0 0;font:500 14px/1.6 "JetBrains Mono",monospace;white-space:pre-wrap;background:var(--zone);border-radius:10px;padding:10px 12px;overflow-wrap:anywhere}
+ul.list{padding-left:20px;margin:0 0 14px}ul.list li{margin-bottom:6px}
+@media(max-width:860px){.grid3{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+@media(max-width:560px){.grid3,.grid2{grid-template-columns:1fr}}
+
+/* langkah bernomor */
+.steps{counter-reset:s;list-style:none;padding:0;margin:0 0 10px;display:grid;gap:10px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start}
+.steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--cob);color:#fff;font:700 16px "Space Grotesk",sans-serif}
+
+/* tabel */
+.tbl{width:100%;border-collapse:collapse;font-size:15px;background:var(--card)}
+.tbl th,.tbl td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.tbl thead th{font:600 15px "Space Grotesk",sans-serif}
+.tbl td.m,.tbl .nw{white-space:nowrap}
+.tbl tr.ok td{background:color-mix(in srgb,var(--cob) 8%,var(--card))}
+@media(max-width:600px){.tbl{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.stack th,.stack td{border:0;padding:3px 10px}.stack td{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;white-space:normal!important}.stack td::before{content:attr(data-l);font:600 14px Inter,sans-serif;color:var(--mute)}.stack tbody th{font-size:16px}}
+
+/* petak simbol */
+.tiles{display:flex;flex-wrap:wrap;gap:5px}
+.tile{flex:none;min-width:34px;height:40px;padding:0 8px;display:grid;place-items:center;border-radius:8px;font:700 17px "JetBrains Mono",monospace;border:1.5px solid var(--line);background:var(--card)}
+.tile.v{background:var(--zone);color:var(--cob);border-color:color-mix(in srgb,var(--cob) 40%,var(--line))}
+
+/* rangkuman, referensi, footer */
+.sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.sum div{border-top:3px solid var(--cob);padding-top:12px;font-size:15.5px}
+.sum h4{font-size:18px}
+.ref{font-size:15px;color:var(--mute);padding-left:18px}.ref li{margin-bottom:6px}
+.pager{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px}
+.pager a{text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:var(--card);color:var(--ink);font-size:15px}
+.pager a:hover{border-color:var(--cob)}
+.pager b{display:block;font:600 17px "Space Grotesk",sans-serif;color:var(--cob)}
+footer{background:var(--strip);color:#dfe6ff;font-size:14.5px}
+@media(max-width:900px){.sum{grid-template-columns:1fr 1fr}}@media(max-width:520px){.sum{grid-template-columns:1fr}}
+.svgw{overflow-x:auto}
+@media(max-width:600px){.svgw svg{min-width:var(--mw,480px)}}

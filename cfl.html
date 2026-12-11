@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memahami Context Free Language</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html">Teori Bahasa dan Otomata</a>
+  <nav class="nav" aria-label="Halaman"><a href="index.html">Beranda</a><a href="csg.html">Context Sensitive Grammar</a><a href="cfl.html" aria-current="page">Context Free Language</a><a href="pemanfaatan.html">Pemanfaatan</a></nav>
+</div></header>
+
+<section class="hero band" id="awal"><div class="wrap">
+  <h1>Context Free Language: bahasa yang bisa bersarang</h1>
+  <p class="lede">Tulisan ini menjawab tugas Teori Bahasa dan Otomata tentang Context Free Language (CFL), atau bahasa bebas konteks. Isinya: apa itu CFL dan kaitannya dengan Hierarki Chomsky, mengapa kita membutuhkannya, bagaimana tata bahasanya bekerja, mesin yang mengenalinya, dan contoh-contohnya.</p>
+  <p class="meta">Penulis: Asyraf Zahid Al-Qarni Nasrianto (D121251116) · 11 Desember 2026 · baca sekitar 15 menit</p>
+  <figure class="fig" style="margin-top:22px">
+    <svg viewBox="0 0 700 270" role="img" aria-label="Pasangan kurung bersarang"><path d="M50,190 C50,6 568,6 568,190" fill="none" stroke="var(--cob)" stroke-width="3.5"/><path d="M124,190 C124,94 346,94 346,190" fill="none" stroke="var(--mag)" stroke-width="3.5"/><path d="M198,190 C198,138 272,138 272,190" fill="none" stroke="var(--t3)" stroke-width="3.5"/><path d="M420,190 C420,138 494,138 494,190" fill="none" stroke="var(--mag)" stroke-width="3.5"/><rect class="sv-ter" x="22" y="196" width="56" height="56" rx="10"/><text class="sv-tt" x="50" y="234" text-anchor="middle" font-size="28">(</text><rect class="sv-ter" x="96" y="196" width="56" height="56" rx="10"/><text class="sv-tt" x="124" y="234" text-anchor="middle" font-size="28">[</text><rect class="sv-ter" x="170" y="196" width="56" height="56" rx="10"/><text class="sv-tt" x="198" y="234" text-anchor="middle" font-size="28">(</text><rect class="sv-ter" x="244" y="196" width="56" height="56" rx="10"/><text class="sv-tt" x="272" y="234" text-anchor="middle" font-size="28">)</text><rect class="sv-ter" x="318" y="196" width="56" height="56" rx="10"/><text class="sv-tt" x="346" y="234" text-anchor="middle" font-size="28">]</text><rect class="sv-ter" x="392" y="196" width="56" height="56" rx="10"/><text class="sv-tt" x="420" y="234" text-anchor="middle" font-size="28">{</text><rect class="sv-ter" x="466" y="196" width="56" height="56" rx="10"/><text class="sv-tt" x="494" y="234" text-anchor="middle" font-size="28">}</text><rect class="sv-ter" x="540" y="196" width="56" height="56" rx="10"/><text class="sv-tt" x="568" y="234" text-anchor="middle" font-size="28">)</text><text class="sv-lab sv-mut" x="640" y="50" text-anchor="middle" font-size="13" style="font-family:Inter,sans-serif">stack</text><line x1="602" y1="252" x2="678" y2="252" stroke="var(--ink)" stroke-width="2.5"/><rect x="610" y="208" width="60" height="36" rx="7" fill="var(--zone)" stroke="var(--cob)" stroke-width="1.5"/><text class="sv-tv" x="640" y="233" text-anchor="middle" font-size="22">(</text><rect x="610" y="168" width="60" height="36" rx="7" fill="var(--zone)" stroke="var(--cob)" stroke-width="1.5"/><text class="sv-tv" x="640" y="193" text-anchor="middle" font-size="22">[</text><rect x="610" y="128" width="60" height="36" rx="7" fill="var(--zone)" stroke="var(--mag)" stroke-width="3"/><text class="sv-tv" x="640" y="153" text-anchor="middle" font-size="22">(</text></svg>
+    <figcaption>Ciri khas CFL adalah struktur bersarang: setiap kurung pembuka harus ditutup dalam urutan terbalik. Garis lengkung menghubungkan pasangan kurung, warnanya menunjukkan kedalaman. Di kanan, isi stack Pushdown Automata setelah membaca tiga simbol pertama. Stack inilah yang membuat mesin bisa “mengingat” kurung mana yang belum ditutup.</figcaption>
+  </figure>
+  <nav class="toc" aria-label="Isi halaman"><a href="#apa">Apa itu CFL</a><a href="#mengapa">Mengapa dibutuhkan</a><a href="#cara">Cara kerja</a><a href="#pda">Pushdown Automata</a><a href="#contoh">Contoh</a><a href="#rangkuman">Rangkuman</a></nav>
+</div></section>
+
+<style>
+.nest{border-radius:18px;padding:12px;border:1.5px solid var(--line)}
+.nest .hd{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;margin:2px 4px 10px;font-size:14.5px}
+.nest .hd b{font:700 16px "Space Grotesk",sans-serif}
+.nest .hd span{color:var(--mute)}
+.n0{background:var(--card)}.n1{background:var(--card)}
+.n2{background:color-mix(in srgb,var(--cob) 14%,var(--card));border-color:var(--cob);border-width:2.5px}
+.n3{background:var(--card)}.n3 .hd{margin-bottom:2px}
+.gram{font:600 clamp(17px,2vw,21px)/1.7 "JetBrains Mono",monospace;background:var(--zone);border-radius:12px;padding:14px 18px;margin:10px 0 16px}
+.gram .v{color:var(--cob)}
+</style>
+<section class="band" id="apa"><div class="wrap">
+  <h2>Apa itu Context Free Language?</h2>
+  <div class="two">
+    <div>
+      <p><b>Context Free Language (CFL)</b> adalah bahasa yang bisa dihasilkan oleh sebuah <b>Context Free Grammar (CFG)</b>. Dengan kata lain, bahasa L disebut bebas konteks jika ada CFG G sehingga L(G) = L, yaitu himpunan semua string terminal yang bisa diturunkan dari simbol awal G.</p>
+      <p>Sebuah CFG ditulis sebagai <span class="m">G = (V, Σ, R, S)</span>:</p>
+      <ul class="list">
+        <li><b>V</b>: himpunan variabel (non-terminal), biasanya huruf besar seperti S, A, E.</li>
+        <li><b>Σ</b>: himpunan terminal, yaitu simbol yang benar-benar muncul di string akhir.</li>
+        <li><b>R</b>: aturan produksi berbentuk <span class="m">A → α</span>, dengan A satu variabel dan α string apa saja dari variabel dan terminal, termasuk string kosong ε.</li>
+        <li><b>S</b>: simbol awal.</li>
+      </ul>
+      <p>Kata <b>“bebas konteks”</b> berarti sebuah variabel boleh diganti <b>tanpa melihat simbol di sekitarnya</b>. Aturan <span class="m">A → α</span> berlaku untuk A di mana pun ia berada. Ini kebalikan dari <a href="csg.html">Context Sensitive Grammar</a>, yang aturannya baru boleh dipakai jika konteks kiri dan kanannya cocok.</p>
+      <p>Contoh paling sederhana adalah tata bahasa berikut, yang menghasilkan bahasa <span class="m">L = { a<sup>n</sup>b<sup>n</sup> | n ≥ 0 }</span> = {ε, ab, aabb, aaabbb, …}:</p>
+      <div class="gram"><span class="v">S</span> → a<span class="v">S</span>b | ε</div>
+      <p>Setiap kali S diganti dengan aSb, satu a muncul di kiri dan satu b di kanan, jadi jumlahnya selalu sama dan semua a berada sebelum semua b.</p>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Kaitannya dengan Hierarki Chomsky</h3>
+      <div class="nest n0" aria-label="Diagram Hierarki Chomsky dengan Tipe 2 disorot">
+        <div class="hd"><b>Tipe 0 · Unrestricted</b><span>Mesin Turing</span></div>
+        <div class="nest n1">
+          <div class="hd"><b>Tipe 1 · Context Sensitive</b><span>LBA · a<sup>n</sup>b<sup>n</sup>c<sup>n</sup></span></div>
+          <div class="nest n2">
+            <div class="hd"><b style="color:var(--cob)">Tipe 2 · Context Free</b><span>Pushdown Automata · a<sup>n</sup>b<sup>n</sup></span></div>
+            <div class="nest n3"><div class="hd"><b>Tipe 3 · Regular</b><span>Finite Automata · a<sup>*</sup>b<sup>*</sup></span></div></div>
+          </div>
+        </div>
+      </div>
+      <p style="margin-top:14px">Dalam Hierarki Chomsky, CFL adalah bahasa <b>Tipe 2</b>. Posisinya di tengah:</p>
+      <ul class="list">
+        <li><b>Lebih kuat dari bahasa reguler.</b> Setiap bahasa reguler pasti bebas konteks, karena regular grammar hanyalah CFG dengan bentuk aturan yang lebih ketat. Sebaliknya tidak berlaku: a<sup>n</sup>b<sup>n</sup> bebas konteks tetapi tidak reguler.</li>
+        <li><b>Lebih lemah dari bahasa peka konteks.</b> Setiap CFL adalah bahasa peka konteks, tetapi a<sup>n</sup>b<sup>n</sup>c<sup>n</sup> tidak bebas konteks.</li>
+      </ul>
+      <p>Jadi urutannya: Reguler ⊂ Bebas Konteks ⊂ Peka Konteks ⊂ Rekursif Terhitung.</p>
+    </div>
+  </div>
+  <h3>Empat tipe dalam satu tabel</h3>
+  <div class="scroll"><table class="tbl stack">
+    <thead><tr><th>Tipe</th><th>Tata bahasa</th><th>Bentuk aturan</th><th>Mesin pengenal</th><th>Contoh bahasa</th></tr></thead>
+    <tbody>
+      <tr><th>Tipe 3</th><td>Regular Grammar</td><td class="m">A → aB, A → a</td><td>Finite Automata</td><td class="m">a<sup>*</sup>b<sup>*</sup></td></tr>
+      <tr class="ok"><th>Tipe 2</th><td><b>Context Free Grammar</b></td><td class="m">A → α</td><td><b>Pushdown Automata</b></td><td class="m">a<sup>n</sup>b<sup>n</sup>, kurung seimbang</td></tr>
+      <tr><th>Tipe 1</th><td>Context Sensitive Grammar</td><td class="m">αAβ → αγβ</td><td>Linear Bounded Automata</td><td class="m">a<sup>n</sup>b<sup>n</sup>c<sup>n</sup></td></tr>
+      <tr><th>Tipe 0</th><td>Unrestricted Grammar</td><td class="m">α → β</td><td>Mesin Turing</td><td>Masalah yang hanya semi-terputuskan</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<style>
+.why{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:16px 0 22px}
+.why div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.why code{display:block;font:600 14.5px/1.5 "JetBrains Mono",monospace;color:var(--cob);margin:6px 0;overflow-wrap:anywhere}
+.why p{font-size:14.5px;margin:0;color:var(--mute)}
+@media(max-width:980px){.why{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.why{grid-template-columns:1fr 1fr}}
+@media(max-width:400px){.why{grid-template-columns:1fr}}
+</style>
+<section class="band alt" id="mengapa"><div class="wrap">
+  <h2>Mengapa CFL dibutuhkan?</h2>
+  <div class="two">
+    <div>
+      <p><b>Karena bahasa reguler tidak bisa mengingat struktur bersarang.</b> Finite automata hanya punya state dalam jumlah terbatas, tanpa memori tambahan. Misalkan sebuah DFA punya k state dan membaca a<sup>k+1</sup>. Pasti ada state yang dikunjungi dua kali (prinsip sarang merpati), sehingga mesin tidak bisa membedakan, misalnya, “sudah membaca 3 a” dan “sudah membaca 5 a”. Akibatnya DFA itu tidak mungkin mengenali a<sup>n</sup>b<sup>n</sup> dengan benar. Inilah inti dari <i>pumping lemma</i> untuk bahasa reguler.</p>
+      <p>Padahal struktur bersarang ada di mana-mana. Kita butuh model yang bisa memastikan setiap pembuka punya penutup yang tepat, sedalam apa pun sarangnya.</p>
+    </div>
+    <div class="note" style="margin-top:0">
+      <p><b>Sejarah singkat.</b> Noam Chomsky memperkenalkan tata bahasa struktur frasa pada 1956 untuk memodelkan kalimat bahasa manusia. Pada 1960, laporan bahasa pemrograman ALGOL 60 menuliskan sintaksnya dengan notasi <b>BNF (Backus–Naur Form)</b>, yang pada dasarnya adalah CFG. Sejak itu CFG menjadi cara standar mendefinisikan sintaks bahasa pemrograman.</p>
+    </div>
+  </div>
+  <div class="why">
+    <div><h4>Matematika</h4><code>(2 × (3 + 4))</code><p>Kurung harus seimbang dan berpasangan.</p></div>
+    <div><h4>Program</h4><code>if (x) { if (y) { … } }</code><p>Blok bisa berada di dalam blok.</p></div>
+    <div><h4>Dokumen web</h4><code>&lt;ul&gt;&lt;li&gt;…&lt;/li&gt;&lt;/ul&gt;</code><p>Tag HTML/XML dibuka dan ditutup berurutan.</p></div>
+    <div><h4>Data</h4><code>{"a": [1, {"b": 2}]}</code><p>Objek dan array JSON bisa bersarang.</p></div>
+    <div><h4>Bahasa alami</h4><code>Buku [yang [kamu pinjam] ] hilang</code><p>Anak kalimat bisa berada di dalam kalimat.</p></div>
+  </div>
+  <h3>Kekuatan yang pas</h3>
+  <p>CFG cukup kuat untuk struktur bersarang, tetapi tetap cukup sederhana untuk diproses dengan cepat:</p>
+  <ul class="list">
+    <li>Keanggotaan string dalam CFL apa pun selalu bisa diputuskan, misalnya dengan algoritma CYK dalam waktu O(n³).</li>
+    <li>Bahasa pemrograman biasanya dirancang sebagai bagian khusus CFL yang <b>deterministik</b>, sehingga bisa diurai (di-<i>parse</i>) dalam waktu linear oleh parser LL atau LR.</li>
+    <li>Bandingkan dengan bahasa peka konteks, yang pengecekan keanggotaannya secara umum sangat mahal (PSPACE-complete).</li>
+  </ul>
+</div></section>
+
+<style>
+.der{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font:600 17px "JetBrains Mono",monospace;margin:8px 0 16px}
+.der span.ar{color:var(--mute)}
+.der b{color:var(--cob)}
+.trees{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.trees figure{margin:0}
+@media(max-width:640px){.trees{grid-template-columns:1fr}}
+</style>
+<section class="band" id="cara"><div class="wrap">
+  <h2>Bagaimana cara kerja CFG?</h2>
+  <div class="two">
+    <div>
+      <p>CFG bekerja dengan <b>menulis ulang</b> string, mulai dari simbol awal. Setiap langkah disebut langkah <b>derivasi</b> dan ditulis dengan tanda ⇒.</p>
+      <ol class="steps">
+        <li><div><b>Mulai dari S.</b></div></li>
+        <li><div><b>Pilih satu variabel</b> di string kerja, di mana pun letaknya.</div></li>
+        <li><div><b>Ganti</b> variabel itu dengan sisi kanan salah satu aturannya. Tetangganya tidak perlu dicek.</div></li>
+        <li><div><b>Ulangi</b> sampai tidak ada variabel tersisa. String terminal yang dihasilkan adalah anggota bahasa.</div></li>
+      </ol>
+      <p>Contoh derivasi <span class="m">aaabbb</span> dengan aturan <span class="m">S → aSb | ε</span>:</p>
+      <div class="der"><span><b>S</b></span><span class="ar">⇒</span><span>a<b>S</b>b</span><span class="ar">⇒</span><span>aa<b>S</b>bb</span><span class="ar">⇒</span><span>aaa<b>S</b>bbb</span><span class="ar">⇒</span><span>aaabbb</span></div>
+      <p>Jika di setiap langkah kita selalu mengganti variabel paling kiri, derivasinya disebut <b>derivasi terkiri</b> (<i>leftmost derivation</i>). Jika selalu yang paling kanan, disebut <b>derivasi terkanan</b>.</p>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Contoh nyata: ekspresi aritmetika</h3>
+      <p>Tata bahasa berikut mendefinisikan ekspresi dengan penjumlahan, perkalian, dan kurung. Variabel E = ekspresi, T = suku, F = faktor.</p>
+      <div class="gram" style="font-size:17px"><span class="v">E</span> → <span class="v">E</span> + <span class="v">T</span> | <span class="v">T</span><br><span class="v">T</span> → <span class="v">T</span> × <span class="v">F</span> | <span class="v">F</span><br><span class="v">F</span> → ( <span class="v">E</span> ) | a</div>
+      <p>Derivasi terkiri untuk <span class="m">a + a × a</span>:</p>
+      <div class="der" style="font-size:15px"><span><b>E</b></span><span class="ar">⇒</span><span><b>E</b> + T</span><span class="ar">⇒</span><span><b>T</b> + T</span><span class="ar">⇒</span><span><b>F</b> + T</span><span class="ar">⇒</span><span>a + <b>T</b></span><span class="ar">⇒</span><span>a + <b>T</b> × F</span><span class="ar">⇒</span><span>a + <b>F</b> × F</span><span class="ar">⇒</span><span>a + a × <b>F</b></span><span class="ar">⇒</span><span>a + a × a</span></div>
+    </div>
+  </div>
+
+  <h3>Pohon urai (parse tree)</h3>
+  <div class="two">
+    <figure class="fig" style="margin-top:0"><div class="svgw" style="--mw:440px"><svg viewBox="0 0 530 290" role="img" aria-label="Pohon urai a + a × a dengan tata bahasa E T F"><line class="sv-edge" x1="260" y1="40" x2="70" y2="70"/><line class="sv-edge" x1="260" y1="40" x2="170" y2="70"/><line class="sv-edge" x1="260" y1="40" x2="390" y2="70"/><line class="sv-edge" x1="70" y1="100" x2="70" y2="130"/><line class="sv-edge" x1="390" y1="100" x2="300" y2="130"/><line class="sv-edge" x1="390" y1="100" x2="390" y2="130"/><line class="sv-edge" x1="390" y1="100" x2="480" y2="130"/><line class="sv-edge" x1="70" y1="160" x2="70" y2="190"/><line class="sv-edge" x1="300" y1="160" x2="300" y2="190"/><line class="sv-edge" x1="480" y1="160" x2="480" y2="190"/><line class="sv-edge" x1="70" y1="220" x2="70" y2="250"/><line class="sv-edge" x1="300" y1="220" x2="300" y2="250"/><rect class="sv-var" x="243.0" y="10" width="34" height="30" rx="8"/><text class="sv-tv" x="260" y="30.5" text-anchor="middle" font-size="16">E</text><rect class="sv-var" x="53.0" y="70" width="34" height="30" rx="8"/><text class="sv-tv" x="70" y="90.5" text-anchor="middle" font-size="16">E</text><rect class="sv-ter" x="153.0" y="70" width="34" height="30" rx="8"/><text class="sv-tt" x="170" y="90.5" text-anchor="middle" font-size="16">+</text><rect class="sv-var" x="373.0" y="70" width="34" height="30" rx="8"/><text class="sv-tv" x="390" y="90.5" text-anchor="middle" font-size="16">T</text><rect class="sv-var" x="53.0" y="130" width="34" height="30" rx="8"/><text class="sv-tv" x="70" y="150.5" text-anchor="middle" font-size="16">T</text><rect class="sv-var" x="283.0" y="130" width="34" height="30" rx="8"/><text class="sv-tv" x="300" y="150.5" text-anchor="middle" font-size="16">T</text><rect class="sv-ter" x="373.0" y="130" width="34" height="30" rx="8"/><text class="sv-tt" x="390" y="150.5" text-anchor="middle" font-size="16">×</text><rect class="sv-var" x="463.0" y="130" width="34" height="30" rx="8"/><text class="sv-tv" x="480" y="150.5" text-anchor="middle" font-size="16">F</text><rect class="sv-var" x="53.0" y="190" width="34" height="30" rx="8"/><text class="sv-tv" x="70" y="210.5" text-anchor="middle" font-size="16">F</text><rect class="sv-var" x="283.0" y="190" width="34" height="30" rx="8"/><text class="sv-tv" x="300" y="210.5" text-anchor="middle" font-size="16">F</text><rect class="sv-ter" x="463.0" y="190" width="34" height="30" rx="8"/><text class="sv-tt" x="480" y="210.5" text-anchor="middle" font-size="16">a</text><rect class="sv-ter" x="53.0" y="250" width="34" height="30" rx="8"/><text class="sv-tt" x="70" y="270.5" text-anchor="middle" font-size="16">a</text><rect class="sv-ter" x="283.0" y="250" width="34" height="30" rx="8"/><text class="sv-tt" x="300" y="270.5" text-anchor="middle" font-size="16">a</text></svg></div><figcaption>Pohon urai untuk a + a × a. Akar adalah simbol awal, setiap simpul dalam adalah variabel, dan daun dibaca dari kiri ke kanan membentuk string. Perkalian berada lebih dalam daripada penjumlahan, jadi dikerjakan lebih dulu.</figcaption></figure>
+    <div>
+      <p>Derivasi bisa digambar sebagai <b>pohon urai</b>. Pohon ini menunjukkan <i>struktur</i> string, bukan hanya urutan langkahnya. Itulah sebabnya compiler memakai pohon urai untuk memahami program.</p>
+      <p>Tata bahasa E–T–F di atas dirancang supaya pohonnya selalu menempatkan × di bawah +. Artinya, tata bahasa itu sendiri sudah “mengajarkan” aturan prioritas operator: perkalian dulu, baru penjumlahan.</p>
+      <div class="note"><p><b>Bentuk Normal Chomsky.</b> Setiap CFG yang tidak menghasilkan ε bisa diubah menjadi bentuk yang aturannya hanya <span class="m">A → BC</span> atau <span class="m">A → a</span>. Bentuk ini dipakai oleh algoritma CYK untuk mengecek keanggotaan string dalam O(n³).</p></div>
+    </div>
+  </div>
+
+  <h3>Hati-hati: tata bahasa ambigu</h3>
+  <p>Sebuah tata bahasa disebut <b>ambigu</b> jika ada string yang punya lebih dari satu pohon urai. Contohnya tata bahasa <span class="m">E → E + E | E × E | a</span>. String <span class="m">a + a × a</span> bisa diurai dengan dua cara:</p>
+  <div class="trees">
+    <figure class="fig" style="margin-top:0"><svg viewBox="0 0 400 230" role="img" aria-label="Pohon ambigu dengan penjumlahan di akar"><line class="sv-edge" x1="200" y1="40" x2="60" y2="70"/><line class="sv-edge" x1="200" y1="40" x2="140" y2="70"/><line class="sv-edge" x1="200" y1="40" x2="270" y2="70"/><line class="sv-edge" x1="60" y1="100" x2="60" y2="130"/><line class="sv-edge" x1="270" y1="100" x2="200" y2="130"/><line class="sv-edge" x1="270" y1="100" x2="270" y2="130"/><line class="sv-edge" x1="270" y1="100" x2="340" y2="130"/><line class="sv-edge" x1="200" y1="160" x2="200" y2="190"/><line class="sv-edge" x1="340" y1="160" x2="340" y2="190"/><rect class="sv-var" x="183.0" y="10" width="34" height="30" rx="8"/><text class="sv-tv" x="200" y="30.5" text-anchor="middle" font-size="16">E</text><rect class="sv-var" x="43.0" y="70" width="34" height="30" rx="8"/><text class="sv-tv" x="60" y="90.5" text-anchor="middle" font-size="16">E</text><rect class="sv-ter" x="123.0" y="70" width="34" height="30" rx="8"/><text class="sv-tt" x="140" y="90.5" text-anchor="middle" font-size="16">+</text><rect class="sv-var" x="253.0" y="70" width="34" height="30" rx="8"/><text class="sv-tv" x="270" y="90.5" text-anchor="middle" font-size="16">E</text><rect class="sv-ter" x="43.0" y="130" width="34" height="30" rx="8"/><text class="sv-tt" x="60" y="150.5" text-anchor="middle" font-size="16">a</text><rect class="sv-var" x="183.0" y="130" width="34" height="30" rx="8"/><text class="sv-tv" x="200" y="150.5" text-anchor="middle" font-size="16">E</text><rect class="sv-ter" x="253.0" y="130" width="34" height="30" rx="8"/><text class="sv-tt" x="270" y="150.5" text-anchor="middle" font-size="16">×</text><rect class="sv-var" x="323.0" y="130" width="34" height="30" rx="8"/><text class="sv-tv" x="340" y="150.5" text-anchor="middle" font-size="16">E</text><rect class="sv-ter" x="183.0" y="190" width="34" height="30" rx="8"/><text class="sv-tt" x="200" y="210.5" text-anchor="middle" font-size="16">a</text><rect class="sv-ter" x="323.0" y="190" width="34" height="30" rx="8"/><text class="sv-tt" x="340" y="210.5" text-anchor="middle" font-size="16">a</text></svg><figcaption>Pohon 1: a + (a × a). Untuk 2 + 3 × 4 hasilnya 14.</figcaption></figure>
+    <figure class="fig" style="margin-top:0"><svg viewBox="0 0 400 230" role="img" aria-label="Pohon ambigu dengan perkalian di akar"><line class="sv-edge" x1="200" y1="40" x2="130" y2="70"/><line class="sv-edge" x1="200" y1="40" x2="270" y2="70"/><line class="sv-edge" x1="200" y1="40" x2="340" y2="70"/><line class="sv-edge" x1="130" y1="100" x2="60" y2="130"/><line class="sv-edge" x1="130" y1="100" x2="130" y2="130"/><line class="sv-edge" x1="130" y1="100" x2="200" y2="130"/><line class="sv-edge" x1="340" y1="100" x2="340" y2="130"/><line class="sv-edge" x1="60" y1="160" x2="60" y2="190"/><line class="sv-edge" x1="200" y1="160" x2="200" y2="190"/><rect class="sv-var" x="183.0" y="10" width="34" height="30" rx="8"/><text class="sv-tv" x="200" y="30.5" text-anchor="middle" font-size="16">E</text><rect class="sv-var" x="113.0" y="70" width="34" height="30" rx="8"/><text class="sv-tv" x="130" y="90.5" text-anchor="middle" font-size="16">E</text><rect class="sv-ter" x="253.0" y="70" width="34" height="30" rx="8"/><text class="sv-tt" x="270" y="90.5" text-anchor="middle" font-size="16">×</text><rect class="sv-var" x="323.0" y="70" width="34" height="30" rx="8"/><text class="sv-tv" x="340" y="90.5" text-anchor="middle" font-size="16">E</text><rect class="sv-var" x="43.0" y="130" width="34" height="30" rx="8"/><text class="sv-tv" x="60" y="150.5" text-anchor="middle" font-size="16">E</text><rect class="sv-ter" x="113.0" y="130" width="34" height="30" rx="8"/><text class="sv-tt" x="130" y="150.5" text-anchor="middle" font-size="16">+</text><rect class="sv-var" x="183.0" y="130" width="34" height="30" rx="8"/><text class="sv-tv" x="200" y="150.5" text-anchor="middle" font-size="16">E</text><rect class="sv-ter" x="323.0" y="130" width="34" height="30" rx="8"/><text class="sv-tt" x="340" y="150.5" text-anchor="middle" font-size="16">a</text><rect class="sv-ter" x="43.0" y="190" width="34" height="30" rx="8"/><text class="sv-tt" x="60" y="210.5" text-anchor="middle" font-size="16">a</text><rect class="sv-ter" x="183.0" y="190" width="34" height="30" rx="8"/><text class="sv-tt" x="200" y="210.5" text-anchor="middle" font-size="16">a</text></svg><figcaption>Pohon 2: (a + a) × a. Untuk 2 + 3 × 4 hasilnya 20.</figcaption></figure>
+  </div>
+  <p style="margin-top:16px">Dalam bahasa pemrograman, ambiguitas seperti ini berbahaya karena satu baris kode bisa punya dua arti. Solusinya adalah menulis ulang tata bahasanya, seperti versi E–T–F di atas. Secara umum, tidak ada algoritma yang bisa memutuskan apakah sebuah CFG ambigu, dan ada CFL yang setiap tata bahasanya pasti ambigu (disebut <i>inherently ambiguous</i>).</p>
+</div></section>
+
+<style>
+.stk{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 4px}
+.stk .col{flex:none;width:96px;text-align:center;font-size:13.5px;color:var(--mute)}
+.stk .cells{display:flex;flex-direction:column-reverse;align-items:center;gap:3px;min-height:122px;justify-content:flex-start;border-bottom:2px solid var(--ink);padding-bottom:4px;margin-bottom:6px}
+.stk .cell{width:52px;height:28px;display:grid;place-items:center;border-radius:6px;font:700 15px "JetBrains Mono",monospace;background:var(--zone);color:var(--cob);border:1.5px solid color-mix(in srgb,var(--cob) 40%,var(--line))}
+.stk .cell.z{background:var(--card);color:var(--ink);border-color:var(--line)}
+.stk .cell.top{border-color:var(--mag);box-shadow:0 0 0 2px var(--mag) inset}
+.stk .col b{display:block;color:var(--ink);font:600 14px "JetBrains Mono",monospace}
+</style>
+<section class="band alt" id="pda"><div class="wrap">
+  <h2>Mesin logika: Pushdown Automata</h2>
+  <div class="two">
+    <div>
+      <h3 style="margin-top:0">Apa itu Pushdown Automata?</h3>
+      <p><b>Pushdown Automata (PDA)</b> adalah finite automata yang diberi satu memori tambahan berupa <b>stack</b> (tumpukan). Stack bekerja dengan prinsip LIFO (<i>last in, first out</i>), seperti tumpukan piring: mesin hanya bisa melihat dan mengambil piring paling atas, atau menaruh piring baru di atasnya. Stack bisa setinggi apa pun, jadi mesin bisa mengingat kedalaman sarang yang tidak terbatas.</p>
+      <p>Secara formal, PDA ditulis sebagai <span class="m">M = (Q, Σ, Γ, δ, q₀, Z₀, F)</span>:</p>
+      <ul class="list">
+        <li><b>Q</b>: himpunan state, <b>Σ</b>: alfabet input, <b>Γ</b>: alfabet stack.</li>
+        <li><b>δ</b>: fungsi transisi, <b>q₀</b>: state awal, <b>Z₀</b>: simbol dasar stack, <b>F</b>: state penerima.</li>
+      </ul>
+      <p>Transisi ditulis <span class="m">δ(q, a, X) = (p, γ)</span>, artinya: “di state q, membaca input a (atau ε tanpa membaca apa pun), dengan X di puncak stack, pindah ke state p dan ganti X dengan γ.”</p>
+      <ul class="list">
+        <li>γ = ε berarti <b>pop</b>: X dibuang.</li>
+        <li>γ = YX berarti <b>push</b>: Y ditaruh di atas X.</li>
+        <li>γ = X berarti stack tidak berubah.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="note" style="margin-top:0">
+        <p><b>Teorema penting:</b> sebuah bahasa adalah bebas konteks <b>jika dan hanya jika</b> ada PDA (nondeterministik) yang menerimanya. CFG dan PDA adalah dua cara melihat kelas bahasa yang sama, seperti regular grammar dengan finite automata.</p>
+        <p>Dari CFG kita selalu bisa membuat PDA: taruh S di stack, lalu setiap kali puncak stack adalah variabel, ganti dengan sisi kanan salah satu aturannya; setiap kali puncaknya terminal yang sama dengan input, buang keduanya. Ini persis cara kerja parser <i>top-down</i>.</p>
+      </div>
+      <div class="note">
+        <p><b>Cara menerima string.</b> PDA bisa menerima dengan berakhir di state penerima, atau dengan mengosongkan stack. Untuk PDA nondeterministik, keduanya sama kuat.</p>
+        <p><b>Deterministik atau tidak?</b> Berbeda dengan finite automata, PDA deterministik <b>lebih lemah</b> daripada yang nondeterministik. Contohnya bahasa palindrom genap ww<sup>R</sup>: mesin harus “menebak” di mana tengah string. Bahasa pemrograman dirancang agar cukup dengan PDA deterministik.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>Bagaimana PDA bekerja? Contoh untuk a<sup>n</sup>b<sup>n</sup> (n ≥ 1)</h3>
+  <p><b>Strateginya:</b> setiap membaca a, simpan satu A di stack. Setiap membaca b, buang satu A. Jika input habis dan yang tersisa hanya Z₀, berarti jumlah a dan b sama, dan string diterima.</p>
+  <figure class="fig"><div class="svgw" style="--mw:620px"><svg viewBox="0 0 700 220" role="img" aria-label="Diagram state PDA untuk a pangkat n b pangkat n"><defs><marker id="ahpda" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--mute)"/></marker></defs><line class="sv-edge" x1="30" y1="150" x2="86" y2="150" marker-end="url(#ahpda)"/><path class="sv-edge" d="M106,122 C76,42 164,42 134,122" marker-end="url(#ahpda)"/><path class="sv-edge" d="M356,122 C326,42 414,42 384,122" marker-end="url(#ahpda)"/><line class="sv-edge" x1="152" y1="150" x2="336" y2="150" marker-end="url(#ahpda)"/><line class="sv-edge" x1="402" y1="150" x2="566" y2="150" marker-end="url(#ahpda)"/><circle cx="120" cy="150" r="32" style="fill:var(--card);stroke:var(--cob);stroke-width:2.2;"/><text class="sv-tv" x="120" y="156" text-anchor="middle" font-size="18">q₀</text><circle cx="370" cy="150" r="32" style="fill:var(--card);stroke:var(--cob);stroke-width:2.2;"/><text class="sv-tv" x="370" y="156" text-anchor="middle" font-size="18">q₁</text><circle cx="600" cy="150" r="32" style="fill:var(--card);stroke:var(--cob);stroke-width:2.2;"/><circle cx="600" cy="150" r="26" style="fill:none;stroke:var(--cob);stroke-width:2"/><text class="sv-tv" x="600" y="156" text-anchor="middle" font-size="18">q₂</text><text class="sv-lab" x="120" y="22" text-anchor="middle" font-size="17" style="paint-order:stroke;stroke:var(--card);stroke-width:5px">a, Z₀ → AZ₀</text><text class="sv-lab" x="120" y="42" text-anchor="middle" font-size="17" style="paint-order:stroke;stroke:var(--card);stroke-width:5px">a, A → AA</text><text class="sv-lab" x="370" y="42" text-anchor="middle" font-size="17" style="paint-order:stroke;stroke:var(--card);stroke-width:5px">b, A → ε</text><text class="sv-lab" x="244" y="138" text-anchor="middle" font-size="17" style="paint-order:stroke;stroke:var(--card);stroke-width:5px">b, A → ε</text><text class="sv-lab" x="484" y="138" text-anchor="middle" font-size="17" style="paint-order:stroke;stroke:var(--card);stroke-width:5px">ε, Z₀ → Z₀</text><text class="sv-lab" x="36" y="138" text-anchor="start" font-size="12" style="paint-order:stroke;stroke:var(--card);stroke-width:5px">mulai</text></svg></div><figcaption>Diagram state PDA untuk a<sup>n</sup>b<sup>n</sup>. Label “a, Z₀ → AZ₀” dibaca: membaca a dengan Z₀ di puncak stack, lalu ganti Z₀ dengan AZ₀ (push A). Lingkaran ganda adalah state penerima.</figcaption></figure>
+  <div class="two" style="margin-top:22px">
+    <div>
+      <h3 style="margin-top:0">Tabel transisi</h3>
+      <div class="scroll"><table class="tbl">
+        <thead><tr><th>Transisi</th><th>Arti</th></tr></thead>
+        <tbody>
+          <tr><td class="m">δ(q₀, a, Z₀) = (q₀, AZ₀)</td><td>a pertama: push A</td></tr>
+          <tr><td class="m">δ(q₀, a, A) = (q₀, AA)</td><td>a berikutnya: push A</td></tr>
+          <tr><td class="m">δ(q₀, b, A) = (q₁, ε)</td><td>b pertama: pop A, pindah ke q₁</td></tr>
+          <tr><td class="m">δ(q₁, b, A) = (q₁, ε)</td><td>b berikutnya: pop A</td></tr>
+          <tr><td class="m">δ(q₁, ε, Z₀) = (q₂, Z₀)</td><td>stack tinggal Z₀: terima</td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-top:12px">Pasangan (state, input, puncak stack) yang tidak ada di tabel berarti mesin macet dan string ditolak. Contohnya b di awal string, atau a yang muncul setelah b.</p>
+    </div>
+    <div class="note" style="margin-top:0"><p><b>Cara membaca jejak.</b> Setiap baris adalah satu <i>konfigurasi</i> mesin: state saat ini, input yang belum dibaca, dan isi stack. Satu transisi mengubah ketiganya sekaligus. String diterima jika ada jalur konfigurasi yang menghabiskan input dan berakhir di state penerima.</p></div>
+  </div>
+  <h3>Jejak eksekusi untuk aabb</h3>
+  <div class="scroll"><table class="tbl stack"><thead><tr><th>#</th><th>State</th><th>Sisa input</th><th>Stack (puncak di kiri)</th><th>Transisi</th></tr></thead><tbody><tr><td>0</td><td class="m">q₀</td><td class="m">aabb</td><td class="m">Z₀</td><td class="m">–</td></tr><tr><td>1</td><td class="m">q₀</td><td class="m">abb</td><td class="m">AZ₀</td><td class="m">δ(q₀, a, Z₀) = (q₀, AZ₀)</td></tr><tr><td>2</td><td class="m">q₀</td><td class="m">bb</td><td class="m">AAZ₀</td><td class="m">δ(q₀, a, A) = (q₀, AA)</td></tr><tr><td>3</td><td class="m">q₁</td><td class="m">b</td><td class="m">AZ₀</td><td class="m">δ(q₀, b, A) = (q₁, ε)</td></tr><tr><td>4</td><td class="m">q₁</td><td class="m">ε</td><td class="m">Z₀</td><td class="m">δ(q₁, b, A) = (q₁, ε)</td></tr><tr class="ok"><td>5</td><td class="m">q₂</td><td class="m">ε</td><td class="m">Z₀</td><td class="m">δ(q₁, ε, Z₀) = (q₂, Z₀)</td></tr></tbody></table></div><p style="margin-top:10px"><b>Diterima:</b> input habis dan mesin berada di state penerima q₂.</p>
+  <h3>Isi stack di setiap langkah</h3>
+  <div class="stk"><div class="col"><div class="cells"><span class="cell z top">Z₀</span></div><b>q₀</b>awal</div><div class="col"><div class="cells"><span class="cell z">Z₀</span><span class="cell top">A</span></div><b>q₀</b>baca a</div><div class="col"><div class="cells"><span class="cell z">Z₀</span><span class="cell">A</span><span class="cell top">A</span></div><b>q₀</b>baca a</div><div class="col"><div class="cells"><span class="cell z">Z₀</span><span class="cell top">A</span></div><b>q₁</b>baca b</div><div class="col"><div class="cells"><span class="cell z top">Z₀</span></div><b>q₁</b>baca b</div><div class="col"><div class="cells"><span class="cell z top">Z₀</span></div><b>q₂</b>baca ε</div></div>
+  <p class="cap">Puncak stack ditandai garis magenta. Stack naik saat membaca a dan turun saat membaca b.</p>
+  <h3>Contoh string yang ditolak</h3>
+  <div class="grid3">
+    <div class="card"><h4 class="m">aab</h4><p>Input habis di q₁, tetapi stack masih berisi A. Tidak ada transisi untuk (q₁, ε, A), jadi mesin berhenti di state bukan penerima.</p></div>
+    <div class="card"><h4 class="m">abb</h4><p>Setelah ab, stack tinggal Z₀. b kedua datang dengan Z₀ di puncak, dan tidak ada transisi untuk itu. Lompat ke q₂ tidak membantu karena input belum habis.</p></div>
+    <div class="card"><h4 class="m">ba</h4><p>Di q₀ tidak ada transisi untuk membaca b dengan Z₀ di puncak, jadi string langsung ditolak.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="contoh"><div class="wrap">
+  <h2>Contoh bahasa bebas konteks</h2>
+  <p>Berikut beberapa CFL yang sering muncul, lengkap dengan tata bahasanya. Huruf besar adalah variabel.</p>
+  <div class="grid3">
+    <div class="card"><h4>1. Jumlah sama: a<sup>n</sup>b<sup>n</sup></h4><pre class="code">S → aSb | ab</pre><p style="margin-top:10px">Anggota: <span class="m">ab, aabb, aaabbb</span>. Bukan anggota: <span class="m">aab, ba</span>.</p></div>
+    <div class="card"><h4>2. Kurung seimbang</h4><pre class="code">S → (S) | SS | ε</pre><p style="margin-top:10px">Anggota: <span class="m">(), (()()), ((()))</span>. Bukan anggota: <span class="m">)(, (()</span>.</p></div>
+    <div class="card"><h4>3. Palindrom atas {a, b}</h4><pre class="code">S → aSa | bSb | a | b | ε</pre><p style="margin-top:10px">Anggota: <span class="m">aba, abba, baab</span>. Bukan anggota: <span class="m">ab, aab</span>.</p></div>
+    <div class="card"><h4>4. Ekspresi aritmetika</h4><pre class="code">E → E + T | T
+T → T × F | F
+F → ( E ) | a</pre><p style="margin-top:10px">Anggota: <span class="m">a+a×a, (a+a)×a</span>.</p></div>
+    <div class="card"><h4>5. Potongan bahasa pemrograman (BNF)</h4><pre class="code">&lt;stmt&gt; ::= if ( &lt;cond&gt; ) &lt;stmt&gt;
+         |  { &lt;stmts&gt; }
+         |  &lt;id&gt; = &lt;expr&gt; ;
+&lt;stmts&gt; ::= &lt;stmt&gt; &lt;stmts&gt; | ε</pre><p style="margin-top:10px">Blok <span class="m">{ }</span> dan <span class="m">if</span> bisa bersarang sedalam apa pun.</p></div>
+    <div class="card"><h4>6. JSON sederhana</h4><pre class="code">V → O | A | str | num
+O → { } | { P }
+P → str : V | str : V , P
+A → [ ] | [ L ]
+L → V | V , L</pre><p style="margin-top:10px">Objek dan array bisa saling bersarang.</p></div>
+  </div>
+  <h3>Dan yang bukan bebas konteks</h3>
+  <div class="two">
+    <div>
+      <p>Tidak semua bahasa bebas konteks. Contoh klasiknya:</p>
+      <ul class="list">
+        <li><span class="m">a<sup>n</sup>b<sup>n</sup>c<sup>n</sup></span>: tiga hitungan harus sama. Stack hanya bisa mencocokkan dua (lihat <a href="csg.html">halaman CSG</a>).</li>
+        <li><span class="m">ww</span>: string yang diulang persis dua kali, misalnya <span class="m">abab</span>. Stack membalik urutan, sehingga cocok untuk ww<sup>R</sup> tetapi tidak untuk ww.</li>
+        <li><span class="m">a<sup>n²</sup></span>: panjang string harus bilangan kuadrat.</li>
+      </ul>
+    </div>
+    <div class="note" style="margin-top:0"><p><b>Alat pembuktiannya: pumping lemma untuk CFL.</b> Untuk setiap CFL ada bilangan p sehingga setiap string s di bahasa itu dengan |s| ≥ p bisa dipecah menjadi s = uvxyz dengan |vy| ≥ 1 dan |vxy| ≤ p, dan uv<sup>i</sup>xy<sup>i</sup>z tetap anggota bahasa untuk semua i ≥ 0. Jika sebuah bahasa melanggar sifat ini, bahasa itu pasti bukan CFL.</p></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="rangkuman"><div class="wrap">
+  <h2>Rangkuman</h2>
+  <div class="sum">
+    <div><h4>What</h4>CFL adalah bahasa yang dihasilkan CFG, dengan aturan A → α yang dipakai tanpa melihat konteks. Dalam Hierarki Chomsky ia Tipe 2, di antara bahasa reguler dan peka konteks.</div>
+    <div><h4>Why</h4>Bahasa reguler tidak bisa mengingat struktur bersarang. CFL bisa, dan tetap efisien diproses, sehingga menjadi dasar sintaks bahasa pemrograman.</div>
+    <div><h4>How</h4>Mulai dari S, ganti variabel dengan sisi kanan aturannya sampai semua terminal. Strukturnya terlihat di pohon urai, dan tata bahasa harus dijaga agar tidak ambigu.</div>
+    <div><h4>Mesin: PDA</h4>Finite automata ditambah stack. PDA push saat membuka, pop saat menutup, dan mengenali tepat kelas bahasa bebas konteks.</div>
+  </div>
+  <h3>Referensi</h3>
+  <ol class="ref">
+    <li>Hopcroft, J. E., Motwani, R., &amp; Ullman, J. D. (2006). <i>Introduction to Automata Theory, Languages, and Computation</i> (3rd ed.). Pearson. Bab 5–7.</li>
+    <li>Sipser, M. (2012). <i>Introduction to the Theory of Computation</i> (3rd ed.). Cengage. Bab 2.</li>
+    <li>Linz, P. (2017). <i>An Introduction to Formal Languages and Automata</i> (6th ed.). Jones &amp; Bartlett. Bab 5–8.</li>
+    <li>Chomsky, N. (1956). Three models for the description of language. <i>IRE Transactions on Information Theory</i>, 2(3), 113–124.</li>
+    <li>Backus, J. W., et al. (1960). Report on the algorithmic language ALGOL 60 (P. Naur, Ed.). <i>Communications of the ACM</i>, 3(5), 299–314.</li>
+  </ol>
+  <div class="pager"><a href="csg.html">← Sebelumnya<b>Context Sensitive Grammar</b></a><a href="pemanfaatan.html" style="text-align:right">Berikutnya →<b>Pemanfaatan</b></a></div>
+</div></section>
+<footer class="band" style="padding-block:24px"><div class="wrap">Teori Bahasa dan Otomata · Asyraf Zahid Al-Qarni Nasrianto · D121251116</div></footer>
+<script>{for(const t of document.querySelectorAll("table.stack")){const h=[...t.tHead.rows[0].cells].map(c=>c.textContent);for(const r of t.tBodies[0].rows)[...r.cells].forEach((c,i)=>{if(c.tagName==="TD")c.dataset.l=h[i]})}}</script>
+</body>
+</html>

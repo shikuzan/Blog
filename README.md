@@ -1,12 +1,10 @@
-# Memahami Context Sensitive Grammar
+# Teori Bahasa dan Otomata
 
-Blog tugas Teori Bahasa dan Otomata oleh Asyraf Zahid Al-Qarni Nasrianto (D121251116).
+Blog tugas kuliah Teori Bahasa dan Otomata oleh Asyraf Zahid Al-Qarni Nasrianto (D121251116).
 
-Isinya menjawab empat pertanyaan:
+Halaman:
 
-1. Apa itu Context Sensitive Grammar?
-2. Apa bedanya dengan Regular Grammar dan Context Free Grammar?
-3. Bagaimana aturan produksinya bekerja?
-4. Apa itu Linear Bounded Automata?
-
-Blog ini dilengkapi simulasi derivasi a^n b^n c^n dan simulator LBA yang bisa dicoba langsung di browser.
+- `index.html`: beranda dan daftar tugas
+- `csg.html`: Context Sensitive Grammar dan Linear Bounded Automata (dengan simulasi dan video)
+- `cfl.html`: Context Free Language dan Pushdown Automata
+- `pemanfaatan.html`: pemanfaatan teori bahasa formal dan automata
